@@ -69,7 +69,7 @@
     "editor.findMatchBorder": "#76ace5ff",
     "editorGroup.border": "#1b1b1bff",
     "editorGroupHeader.tabsBackground": "#0d0d0dff",
-    "editorGroupHeader.connectedTabsBackground": "#1b1b1bff",
+    "editorGroupHeader.connectedTabsBackground": "#121212ff",
     "editorGroupHeader.tabsBorder": "#1b1b1bff",
     "editorGutter.addedBackground": "#a1c083ff",
     "editorGutter.deletedBackground": "#d17277ff",

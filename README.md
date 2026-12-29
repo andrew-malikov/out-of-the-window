@@ -2,7 +2,7 @@
 
 Window includes light and dark themes for VS Code. Both emphasize types, function calls, and strings while keeping punctuation and modifiers subtle.
 
-![Window Theme preview](./frontpage/preview.jpg)
+![Window dark theme in VS Code showing C# and Python](./frontpage/preview.png)
 
 ## Build
 

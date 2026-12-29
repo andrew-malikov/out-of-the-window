@@ -163,7 +163,7 @@ const groups = {
     "editor.findMatchBorder": ui.accent.blue,
     "editorGroup.border": ui.border.default,
     "editorGroupHeader.tabsBackground": ui.surface.panel,
-    "editorGroupHeader.connectedTabsBackground": ui.surface.panelAlt,
+    "editorGroupHeader.connectedTabsBackground": ui.surface.editor,
     "editorGroupHeader.tabsBorder": ui.border.default,
     "editorGutter.addedBackground": ui.state.success,
     "editorGutter.deletedBackground": ui.state.error,
