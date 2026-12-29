@@ -14,6 +14,28 @@ Install Bun with `mise install` if needed, then run `bun install`.
 The VS Code snapshots in `reference/` come from [VS Code 1.151.1](https://github.com/microsoft/vscode/tree/1.151.1/extensions/theme-defaults/themes).
 Both Window themes cover the combined UI color keys from the dark and light snapshots.
 
+## Preview in VS Code
+
+Run from the project root with desktop VS Code installed. Each command opens a temporary profile and builds Window from source. Your settings, extensions and generated themes stay untouched.
+
+```sh
+bun preview sample.ts --theme light
+bun preview sample.ts:23:6 --view suggest
+bun inspect sample.ts:23:7
+bun compare sample.ts --base @-
+bun compare --all
+```
+
+- `preview` saves a PNG in `.window/preview/<theme>/`. Views include `editor`, `sidebar`, `terminal`, `suggest` and `diagnostics`. The terminal displays ANSI swatches. The Problems panel uses sample diagnostics.
+- `inspect` prints VS Code’s token inspector as JSON, including effective colors, contrast, styles and matching rules. Lines and columns start at 1.
+- `compare` uses the generated theme files from a `jj` revision, defaulting to the parent (`@-`). It compares both variants unless you pass `--theme dark` or `--theme light`.
+
+Open `.window/compare/<theme>/<sample>.png` to see the baseline on the left and current source on the right. Orange dots mark changed text. The adjacent JSON lists visible style changes, skipping whitespace and counting expanded tabs. Both original screenshots are saved separately.
+
+The profile uses VS Code’s built-in extensions plus TextMate grammars from `@shikijs/langs` for Elixir, Erlang, Haskell, Kotlin and Scala. Semantic highlighting depends on the available language providers.
+
+Tested on macOS with VS Code 1.151.1. Set `VSCODE_EXECUTABLE` to the desktop application binary for a custom installation. The tools read VS Code’s UI and may need updates when its markup changes.
+
 ## Release
 
 1. Run `bun run check`, then commit your changes with `jj commit`.

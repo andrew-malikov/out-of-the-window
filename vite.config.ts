@@ -2,6 +2,7 @@ import { defineConfig } from "vite-plus";
 
 const ignorePatterns = [
   ".jj/**",
+  ".window/**",
   ".serena/**",
   "examples/**",
   "reference/**",

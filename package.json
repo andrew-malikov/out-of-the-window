@@ -14,7 +14,10 @@
     "check": "vp check",
     "fmt": "vp fmt",
     "lint": "vp lint",
-    "package": "bun src/write-themes.ts && bunx @vscode/vsce package"
+    "package": "bun src/write-themes.ts && bunx @vscode/vsce package",
+    "preview": "bun scripts/vscode/cli.ts preview",
+    "inspect": "bun scripts/vscode/cli.ts inspect",
+    "compare": "bun scripts/vscode/cli.ts compare"
   },
   "files": [
     "themes",
@@ -47,8 +50,14 @@
   },
   "license": "MIT",
   "devDependencies": {
+    "@shikijs/langs": "^4.8.3",
+    "@types/bun": "^1.5.0",
     "@types/culori": "^4.0.1",
+    "@types/pngjs": "^6.0.5",
+    "@types/vscode": "^1.150.0",
     "culori": "^4.0.2",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0",
     "vite-plus": "^1.12.0"
   }
 }
