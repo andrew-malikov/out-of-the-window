@@ -54,7 +54,7 @@
     "@types/bun": "^1.5.0",
     "@types/culori": "^4.0.1",
     "@types/pngjs": "^6.0.5",
-    "@types/vscode": "^1.150.0",
+    "@types/vscode": "1.85.0",
     "culori": "^4.0.2",
     "playwright-core": "^1.66.1",
     "pngjs": "^7.0.0",
