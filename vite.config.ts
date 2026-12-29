@@ -7,6 +7,7 @@ const ignorePatterns = [
   "examples/**",
   "reference/**",
   "themes/**",
+  "zed/themes/**",
 ];
 
 export default defineConfig({

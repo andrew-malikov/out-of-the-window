@@ -15,6 +15,7 @@
     "fmt": "vp fmt",
     "lint": "vp lint",
     "package": "bun src/write-themes.ts && bunx @vscode/vsce package",
+    "package:zed": "bash scripts/package-zed.sh",
     "preview": "bun scripts/vscode/cli.ts preview",
     "preview:zed": "bun scripts/zed.ts",
     "inspect": "bun scripts/vscode/cli.ts inspect",

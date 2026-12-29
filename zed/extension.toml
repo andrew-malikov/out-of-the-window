@@ -1,0 +1,7 @@
+id = "window-theme"
+name = "Window"
+version = "0.0.0"
+schema_version = 1
+authors = ["Andrew Malikov"]
+description = "A minimal dark theme that emphasizes types, function calls, and strings."
+repository = "https://github.com/andrew-malikov/out-of-the-window"

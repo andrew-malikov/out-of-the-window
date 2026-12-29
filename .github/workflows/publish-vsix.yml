@@ -1,4 +1,4 @@
-name: Publish VSIX
+name: Publish Window themes
 
 on:
   push:
@@ -10,9 +10,10 @@ permissions:
 
 env:
   VSIX_NAME: window-theme-${{ github.ref_name }}.vsix
+  ZED_NAME: window-theme-zed-${{ github.ref_name }}.zip
 
 jobs:
-  package-vsix:
+  package-themes:
     runs-on: ubuntu-latest
 
     steps:
@@ -30,46 +31,54 @@ jobs:
 
       - run: bun install --frozen-lockfile
       - run: bun run check
-      - name: Package extension
+      - name: Package VS Code extension
         run: |
           bun run package "$GITHUB_REF_NAME" \
             --githubBranch "$GITHUB_REF_NAME" \
             --no-update-package-json --no-git-tag-version \
             --out "$VSIX_NAME"
 
+      - name: Package Zed dev extension
+        run: bun run package:zed "$GITHUB_REF_NAME"
+
       - uses: actions/upload-artifact@v7
         with:
-          name: vsix-package
-          path: ${{ env.VSIX_NAME }}
+          name: theme-packages
+          path: |
+            ${{ env.VSIX_NAME }}
+            ${{ env.ZED_NAME }}
           if-no-files-found: error
 
   create-release:
     runs-on: ubuntu-latest
-    needs: package-vsix
+    needs: package-themes
     permissions:
       contents: write
 
     steps:
-      - name: Download VSIX artifact
+      - name: Download theme packages
         uses: actions/download-artifact@v8
         with:
-          name: vsix-package
+          name: theme-packages
 
-      - name: Create GitHub release and upload VSIX
+      - name: Create GitHub release with both themes
         uses: softprops/action-gh-release@v3
         with:
-          files: ${{ env.VSIX_NAME }}
+          files: |
+            ${{ env.VSIX_NAME }}
+            ${{ env.ZED_NAME }}
+          fail_on_unmatched_files: true
           generate_release_notes: true
 
   publish-marketplace:
     runs-on: ubuntu-latest
-    needs: package-vsix
+    needs: package-themes
 
     steps:
-      - name: Download VSIX artifact
+      - name: Download theme packages
         uses: actions/download-artifact@v8
         with:
-          name: vsix-package
+          name: theme-packages
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2

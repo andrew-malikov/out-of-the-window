@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PNG } from "pngjs";
-import theme from "../reference/zed_window_dark.json";
+import theme from "../zed/themes/window.json";
 
 const usage = "bun preview:zed sample.ts[:line:column]";
 const dark = theme.themes[0];
