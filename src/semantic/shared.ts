@@ -28,6 +28,15 @@ function semanticTokens(mode: ThemeMode) {
 }
 
 export const sharedSemanticTokens: ThemeModeFragment = {
-  dark: { semanticTokenColors: semanticTokens("dark") },
+  dark: {
+    semanticTokenColors: {
+      ...semanticTokens("dark"),
+      // Keep both names in [value, setValue] together at declaration.
+      "function.declaration.readonly.local": {
+        foreground: syntax("dark").variable,
+        bold: false,
+      },
+    },
+  },
   light: { semanticTokenColors: semanticTokens("light") },
 };

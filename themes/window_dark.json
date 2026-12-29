@@ -1113,10 +1113,12 @@
       "scope": [
         "variable",
         "variable.parameter",
+        "variable.other.readwrite",
+        "variable.other.object",
         "meta.definition.variable.name"
       ],
       "settings": {
-        "foreground": "#cececeff"
+        "foreground": "#e4cba8ff"
       }
     },
     {
@@ -1124,12 +1126,13 @@
       "scope": [
         "meta.property-name",
         "variable.other.property",
+        "variable.other.object.property",
         "support.type.property-name",
         "support.type.vendored.property-name",
         "meta.object-literal.key"
       ],
       "settings": {
-        "foreground": "#dededeff",
+        "foreground": "#c5c7ccff",
         "fontStyle": ""
       }
     },
@@ -1362,7 +1365,7 @@
         "support.type.property-name.json"
       ],
       "settings": {
-        "foreground": "#dededeff"
+        "foreground": "#c5c7ccff"
       }
     },
     {
@@ -1427,6 +1430,18 @@
       }
     },
     {
+      "name": "JavaScript and TypeScript const bindings",
+      "scope": [
+        "variable.other.constant.js",
+        "variable.other.constant.jsx",
+        "variable.other.constant.ts",
+        "variable.other.constant.tsx"
+      ],
+      "settings": {
+        "foreground": "#e4cba8ff"
+      }
+    },
+    {
       "name": "TypeScript grammar-specific types",
       "scope": [
         "meta.type.cast.expr",
@@ -1442,9 +1457,9 @@
     }
   ],
   "semanticTokenColors": {
-    "variable": "#cececeff",
-    "parameter": "#cececeff",
-    "property": "#dededeff",
+    "variable": "#e4cba8ff",
+    "parameter": "#e4cba8ff",
+    "property": "#c5c7ccff",
     "function": {
       "foreground": "#bbcfefff",
       "bold": true
@@ -1484,6 +1499,10 @@
     "newOperator": "#9e9e9eff",
     "stringLiteral": "#adcdf8ff",
     "customLiteral": "#c8a095ff",
-    "numberLiteral": "#91b978ff"
+    "numberLiteral": "#91b978ff",
+    "function.declaration.readonly.local": {
+      "foreground": "#e4cba8ff",
+      "bold": false
+    }
   }
 }

@@ -69,6 +69,8 @@ export const sharedTokens: ThemeModeFragment = {
         scope: [
           "variable",
           "variable.parameter",
+          "variable.other.readwrite",
+          "variable.other.object",
           "meta.definition.variable.name",
         ],
         settings: { foreground: syntax("dark").variable },
@@ -78,6 +80,7 @@ export const sharedTokens: ThemeModeFragment = {
         scope: [
           "meta.property-name",
           "variable.other.property",
+          "variable.other.object.property",
           "support.type.property-name",
           "support.type.vendored.property-name",
           "meta.object-literal.key",
