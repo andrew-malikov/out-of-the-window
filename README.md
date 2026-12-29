@@ -11,6 +11,9 @@ Install Bun with `mise install` if needed, then run `bun install`.
 - Run `bun run build` to regenerate both themes in `themes/`.
 - Run `bun run package` to rebuild both themes and create a VSIX.
 
+The VS Code snapshots in `reference/` come from [VS Code 1.151.1](https://github.com/microsoft/vscode/tree/1.151.1/extensions/theme-defaults/themes).
+Both Window themes cover the combined UI color keys from the dark and light snapshots.
+
 ## Release
 
 1. Run `bun run check`, then commit your changes with `jj commit`.
