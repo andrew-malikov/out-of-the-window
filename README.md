@@ -1,27 +1,23 @@
 # Window Theme
 
+Window includes light and dark themes for VS Code. Both emphasize types, function calls, and strings while keeping punctuation and modifiers subtle.
+
 ![Window Theme preview](./frontpage/preview.jpg)
 
 ## Build
 
-1. Install dependencies with `mise install` or make sure `bun` is available.
-2. Run `bun run build` to regenerate `themes/window_dark.json` and `themes/window_light.json` from `src/`.
-3. Run `bun run package` to rebuild the themes and create a VS Code extension package.
+Install Bun with `mise install` if needed, then run `bun install`.
 
-## Color Source
+- Run `bun run build` to regenerate both themes in `themes/`.
+- Run `bun run package` to rebuild both themes and create a VSIX.
 
-- Syntax colors come from [`src/palette.ts`](./src/palette.ts).
+## Release
 
-## Structure
+1. Run `bun run check`, then commit your changes with `jj commit`.
+2. Use `jj status` to confirm the working copy is clean.
+3. Run `mise run tag` to tag the last commit locally.
+4. Run the printed `jj git push --tag <version>` command to publish.
 
-- `src/write-themes.ts`: writes the generated theme JSON files.
-- `src/build.ts`: merges UI colors, token rules, and semantic tokens into each theme.
-- `src/ui/`: editor and workbench colors.
-- `src/tokens/` and `src/semantic/`: shared token and semantic token rules.
-- `src/languages/`: language-specific scope overrides.
-- `src/specialized/`: focused rules for cases like diff, regex, markup, and embedded code.
-- `themes/`: generated output consumed by VS Code.
+GitHub Actions attaches the VSIX to a GitHub release and publishes it to the Visual Studio Marketplace.
 
-## Theme Intent
-
-The theme keeps semantic signals easy to spot while boilerplate syntax stays quieter. Types, calls, strings, and other meaningful code should surface first; punctuation, modifiers, and similar syntax noise should support the read without competing for attention.
+Leave `package.json` at `0.0.0`. The tag uses the commit’s UTC year, month, and seconds since the month began. Midnight UTC on January 1, 2027 gives `2027.1.0`.

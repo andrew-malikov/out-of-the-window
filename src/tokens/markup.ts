@@ -1,5 +1,5 @@
-import { color } from '../colors'
-import { syntax } from '../palette'
+import { color } from "../colors";
+import { syntax } from "../palette";
 import type { ThemeModeFragment } from "../types";
 
 export const markupTokens: ThemeModeFragment = {
@@ -27,34 +27,40 @@ export const markupTokens: ThemeModeFragment = {
         scope: "markup.heading",
         settings: {
           fontStyle: "bold",
-          foreground: syntax('dark').accentBlue,
+          foreground: syntax("dark").accentBlue,
         },
       },
       {
         scope: "markup.inserted",
         settings: {
-          foreground: syntax('dark').accentGreen,
+          foreground: syntax("dark").accentGreen,
         },
       },
       {
         scope: "markup.deleted",
         settings: {
-          foreground: syntax('dark').string,
+          foreground: syntax("dark").string,
         },
       },
       {
         scope: "markup.changed",
         settings: {
-          foreground: syntax('dark').accentBlue,
+          foreground: syntax("dark").accentBlue,
         },
       },
       {
         scope: "markup.italic",
-        settings: { foreground: syntax('dark').mutedForeground, fontStyle: "italic" },
+        settings: {
+          foreground: syntax("dark").mutedForeground,
+          fontStyle: "italic",
+        },
       },
       {
         scope: "markup.bold",
-        settings: { foreground: syntax('dark').mutedForeground, fontStyle: "bold" },
+        settings: {
+          foreground: syntax("dark").mutedForeground,
+          fontStyle: "bold",
+        },
       },
       {
         scope: ["markup.underline"],
@@ -70,11 +76,14 @@ export const markupTokens: ThemeModeFragment = {
     tokenColors: [
       {
         scope: "markup.italic",
-        settings: { foreground: syntax('light').foreground, fontStyle: "italic" },
+        settings: {
+          foreground: syntax("light").foreground,
+          fontStyle: "italic",
+        },
       },
       {
         scope: "markup.bold",
-        settings: { foreground: syntax('light').foreground, fontStyle: "bold" },
+        settings: { foreground: syntax("light").foreground, fontStyle: "bold" },
       },
       {
         scope: ["markup.underline"],

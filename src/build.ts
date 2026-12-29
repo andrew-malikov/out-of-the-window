@@ -95,14 +95,14 @@ function mergeFragments(
 
     if (current.semanticTokenColors) {
       acc.semanticTokenColors = {
-        ...(acc.semanticTokenColors ?? {}),
+        ...acc.semanticTokenColors,
         ...current.semanticTokenColors,
       };
     }
 
     if (current.colors) {
       acc.colors = {
-        ...(acc.colors ?? {}),
+        ...acc.colors,
         ...current.colors,
       };
     }
@@ -123,7 +123,7 @@ export function buildTheme(mode: ThemeMode): ThemeDocument {
     ...baseDocuments[mode],
     colors: {
       ...uiColorsByMode[mode],
-      ...(merged.colors ?? {}),
+      ...merged.colors,
     },
     tokenColors: merged.tokenColors ?? [],
     semanticTokenColors: merged.semanticTokenColors ?? {},

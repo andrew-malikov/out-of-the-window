@@ -1,4 +1,4 @@
-import { syntax } from '../palette'
+import { syntax } from "../palette";
 import type { ThemeModeFragment } from "../types";
 
 export const textmateTokens: ThemeModeFragment = {
@@ -7,7 +7,7 @@ export const textmateTokens: ThemeModeFragment = {
       {
         scope: "constant.language",
         settings: {
-          foreground: syntax('dark').accentBlue,
+          foreground: syntax("dark").accentBlue,
         },
       },
       {
@@ -18,31 +18,31 @@ export const textmateTokens: ThemeModeFragment = {
           "keyword.operator.minus.exponent",
         ],
         settings: {
-          foreground: syntax('dark').accentGreen,
+          foreground: syntax("dark").accentGreen,
         },
       },
       {
         scope: "entity.other.attribute-name",
         settings: {
-          foreground: syntax('dark').accentCyan,
+          foreground: syntax("dark").accentCyan,
         },
       },
       {
         scope: ["punctuation.terminator.statement"],
         settings: {
-          foreground: syntax('dark').keyword,
+          foreground: syntax("dark").keyword,
         },
       },
       {
         scope: ["storage.modifier", "keyword.operator.noexcept"],
         settings: {
-          foreground: syntax('dark').accentBlue,
+          foreground: syntax("dark").accentBlue,
         },
       },
       {
         scope: "string.regexp",
         settings: {
-          foreground: syntax('dark').accentRed,
+          foreground: syntax("dark").accentRed,
         },
       },
       {
@@ -59,20 +59,20 @@ export const textmateTokens: ThemeModeFragment = {
           "keyword.operator.wordlike",
         ],
         settings: {
-          foreground: syntax('dark').accentBlue,
+          foreground: syntax("dark").accentBlue,
         },
       },
       {
         scope: "keyword.other.unit",
         settings: {
-          foreground: syntax('dark').accentGreen,
+          foreground: syntax("dark").accentGreen,
         },
       },
       {
         name: "this.self",
         scope: "variable.language",
         settings: {
-          foreground: syntax('dark').accentBlue,
+          foreground: syntax("dark").accentBlue,
         },
       },
       {
@@ -87,14 +87,14 @@ export const textmateTokens: ThemeModeFragment = {
           "entity.name.operator",
         ],
         settings: {
-          foreground: syntax('dark').storage,
+          foreground: syntax("dark").storage,
         },
       },
       {
         name: "Constants and enums",
         scope: ["variable.other.constant", "variable.other.enummember"],
         settings: {
-          foreground: syntax('dark').accentSky,
+          foreground: syntax("dark").accentSky,
         },
       },
       {
@@ -105,19 +105,19 @@ export const textmateTokens: ThemeModeFragment = {
           "constant.character.set.regexp",
         ],
         settings: {
-          foreground: syntax('dark').accentRed,
+          foreground: syntax("dark").accentRed,
         },
       },
       {
         scope: "constant.character.escape",
         settings: {
-          foreground: syntax('dark').function,
+          foreground: syntax("dark").function,
         },
       },
       {
         scope: "entity.name.label",
         settings: {
-          foreground: syntax('dark').accentGray,
+          foreground: syntax("dark").accentGray,
         },
       },
     ],

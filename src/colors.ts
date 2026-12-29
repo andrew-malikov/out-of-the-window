@@ -11,8 +11,14 @@ export type ThemeColorMap = Record<string, ThemeColorInput>;
 const toOklch = converter("oklch");
 
 export function color(value: ThemeColorInput): ThemeColor;
-export function color(strings: TemplateStringsArray, ...values: never[]): ThemeColor;
-export function color(value: ThemeColorInput | TemplateStringsArray, ...values: never[]): ThemeColor {
+export function color(
+  strings: TemplateStringsArray,
+  ...values: never[]
+): ThemeColor;
+export function color(
+  value: ThemeColorInput | TemplateStringsArray,
+  ...values: never[]
+): ThemeColor {
   if (typeof value !== "string" && "raw" in value) {
     if (values.length > 0) {
       throw new Error("Color templates must be static");
@@ -68,7 +74,10 @@ export function alpha(value: ThemeColorInput, opacity: number): ThemeColor {
   };
 }
 
-export function tone(value: ThemeColorInput, lightnessDelta: number): ThemeColor {
+export function tone(
+  value: ThemeColorInput,
+  lightnessDelta: number,
+): ThemeColor {
   const source = color(value);
   const parsed = toOklch(source.color);
   if (!parsed) {

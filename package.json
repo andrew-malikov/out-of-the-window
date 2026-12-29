@@ -2,7 +2,7 @@
   "name": "window-theme",
   "displayName": "Window Themes",
   "description": "Modern, minimal dark theme for 2030 with consistent neutral palette and accessible color contrast",
-  "version": "2026.6.3",
+  "version": "0.0.0",
   "publisher": "AndrewMalikov",
   "icon": "assets/icon.png",
   "type": "module",
@@ -11,11 +11,15 @@
   },
   "scripts": {
     "build": "bun src/write-themes.ts",
-    "package": "bun src/write-themes.ts && npx vsce package"
+    "check": "vp check",
+    "fmt": "vp fmt",
+    "lint": "vp lint",
+    "package": "bun src/write-themes.ts && bunx @vscode/vsce package"
   },
   "files": [
     "themes",
-    "assets"
+    "assets",
+    "LICENSE"
   ],
   "engines": {
     "vscode": "^1.85.0"
@@ -43,7 +47,8 @@
   },
   "license": "MIT",
   "devDependencies": {
+    "@types/culori": "^4.0.1",
     "culori": "^4.0.2",
-    "@types/culori": "^4.0.1"
+    "vite-plus": "^1.12.0"
   }
 }

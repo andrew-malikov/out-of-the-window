@@ -3,63 +3,50 @@ name: Publish VSIX
 on:
   push:
     tags:
-      - "[0-9]*.[0-9]*.[0-9]*"
+      - "[0-9][0-9][0-9][0-9].[0-9]+.[0-9]+"
 
 permissions:
-  contents: write
+  contents: read
+
+env:
+  VSIX_NAME: window-theme-${{ github.ref_name }}.vsix
 
 jobs:
   package-vsix:
     runs-on: ubuntu-latest
 
-    outputs:
-      vsix_name: ${{ steps.expose.outputs.vsix_name }}
-
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
 
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Validate tag and align extension version
-        env:
-          TAG_NAME: ${{ github.ref_name }}
+      - name: Verify release tag
         run: |
-          if [[ ! "$TAG_NAME" =~ ^[0-9]{4}\.[0-9]{1,}\.[0-9]+$ ]]; then
-            echo "Tag '$TAG_NAME' does not match yyyy.mm.ddnumber"
+          timestamp=$(git show -s --format=%ct HEAD)
+          expected=$(bun scripts/version.js "$timestamp")
+          if [[ "$GITHUB_REF_NAME" != "$expected" ]]; then
+            echo "Expected tag $expected for this commit, got $GITHUB_REF_NAME" >&2
             exit 1
           fi
 
-          PACKAGE_VERSION="$(bun -e 'const fs = require("fs"); process.stdout.write(JSON.parse(fs.readFileSync("package.json", "utf8")).version)')"
-          if [[ "$PACKAGE_VERSION" != "$TAG_NAME" ]]; then
-            echo "package.json version '$PACKAGE_VERSION' does not match tag '$TAG_NAME'"
-            exit 1
-          fi
-
-          echo "VERSION=$TAG_NAME" >> "$GITHUB_ENV"
-
-          bun -e 'const fs = require("fs"); const pkg = JSON.parse(fs.readFileSync("package.json", "utf8")); pkg.version = process.env.TAG_NAME; fs.writeFileSync("package.json", `${JSON.stringify(pkg, null, 2)}\n`);'
-
+      - run: bun install --frozen-lockfile
+      - run: bun run check
       - name: Package extension
-        id: package
-        run: bunx @vscode/vsce package --out "window-theme-${{ github.ref_name }}.vsix"
+        run: |
+          bun run package "$GITHUB_REF_NAME" \
+            --no-update-package-json --no-git-tag-version \
+            --out "$VSIX_NAME"
 
-      - name: Expose VSIX name
-        id: expose
-        run: echo "vsix_name=window-theme-${{ github.ref_name }}.vsix" >> "$GITHUB_OUTPUT"
-
-      - name: Upload VSIX artifact
-        uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: vsix-package
-          path: window-theme-${{ github.ref_name }}.vsix
+          path: ${{ env.VSIX_NAME }}
+          if-no-files-found: error
 
   create-release:
     runs-on: ubuntu-latest
     needs: package-vsix
+    permissions:
+      contents: write
 
     steps:
       - name: Download VSIX artifact
@@ -68,9 +55,9 @@ jobs:
           name: vsix-package
 
       - name: Create GitHub release and upload VSIX
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
-          files: ${{ needs.package-vsix.outputs.vsix_name }}
+          files: ${{ env.VSIX_NAME }}
           generate_release_notes: true
 
   publish-marketplace:
@@ -91,4 +78,4 @@ jobs:
       - name: Publish extension to Visual Studio Marketplace
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: bunx @vscode/vsce publish --packagePath "${{ needs.package-vsix.outputs.vsix_name }}" -p "$VSCE_PAT"
+        run: bunx @vscode/vsce publish --packagePath "$VSIX_NAME" --skip-duplicate
