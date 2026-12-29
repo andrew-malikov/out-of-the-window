@@ -16,6 +16,7 @@
     "lint": "vp lint",
     "package": "bun src/write-themes.ts && bunx @vscode/vsce package",
     "preview": "bun scripts/vscode/cli.ts preview",
+    "preview:zed": "bun scripts/zed.ts",
     "inspect": "bun scripts/vscode/cli.ts inspect",
     "compare": "bun scripts/vscode/cli.ts compare"
   },

@@ -36,6 +36,21 @@ The profile uses VS Code’s built-in extensions plus TextMate grammars from `@s
 
 Tested on macOS with VS Code 1.151.1. Set `VSCODE_EXECUTABLE` to the desktop application binary for a custom installation. The tools read VS Code’s UI and may need updates when its markup changes.
 
+## Preview in Zed
+
+On macOS, install Zed and `cua-driver` with Accessibility and Screen Recording permissions. Run `cua-driver permissions status` to check access.
+
+```sh
+bun preview:zed sample.ts
+bun preview:zed sample.py:12:5
+```
+
+The command opens a temporary Zed window with [Window Dark](./reference/zed_window_dark.json) and a copy of the example. It saves a native-resolution PNG in `.window/preview/zed/`, then closes the window. Your window manager may override the requested size.
+
+The preview uses built-in grammars with language servers disabled. Languages requiring extensions may appear as plain text. Set `ZED_EXECUTABLE` to the app binary for a custom installation.
+
+Use [Zed’s Theme Builder](https://zed.dev/theme-builder) to explore individual interface and syntax colors.
+
 ## Release
 
 1. Run `bun run check`, then commit your changes with `jj commit`.
