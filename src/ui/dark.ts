@@ -173,7 +173,7 @@ const groups = {
     "editorOverviewRuler.border": ui.border.default,
     "editorWidget.background": ui.surface.editor,
     errorForeground: ui.state.error,
-    focusBorder: ui.border.focus,
+    focusBorder: alpha(color`oklch(73% 0 0)`, 0.28),
     foreground: ui.base.foreground,
     "icon.foreground": ui.base.foreground,
   },
