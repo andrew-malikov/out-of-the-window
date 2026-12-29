@@ -1,6 +1,12 @@
 import { syntax } from "../palette";
 import type { ThemeModeFragment } from "../types";
 
+const functionScopes = [
+  "entity.name.function",
+  "support.function",
+  "meta.function-call.generic.python",
+];
+
 export const sharedTokens: ThemeModeFragment = {
   dark: {
     tokenColors: [
@@ -52,7 +58,7 @@ export const sharedTokens: ThemeModeFragment = {
       },
       {
         name: "Functions / methods",
-        scope: ["entity.name.function", "support.function"],
+        scope: functionScopes,
         settings: {
           foreground: syntax("dark").function,
           fontStyle: "bold",
@@ -73,9 +79,10 @@ export const sharedTokens: ThemeModeFragment = {
           "meta.property-name",
           "variable.other.property",
           "support.type.property-name",
+          "support.type.vendored.property-name",
           "meta.object-literal.key",
         ],
-        settings: { foreground: syntax("dark").property },
+        settings: { foreground: syntax("dark").property, fontStyle: "" },
       },
       {
         name: "Strings",
@@ -156,12 +163,18 @@ export const sharedTokens: ThemeModeFragment = {
           "support.class",
           "support.type",
         ],
-        settings: { foreground: syntax("light").type },
+        settings: {
+          foreground: syntax("light").type,
+          fontStyle: "italic",
+        },
       },
       {
         name: "Functions / methods",
-        scope: ["entity.name.function", "support.function"],
-        settings: { foreground: syntax("light").function },
+        scope: functionScopes,
+        settings: {
+          foreground: syntax("light").function,
+          fontStyle: "bold",
+        },
       },
       {
         name: "Variables / parameters",
@@ -178,9 +191,10 @@ export const sharedTokens: ThemeModeFragment = {
           "meta.property-name",
           "variable.other.property",
           "support.type.property-name",
+          "support.type.vendored.property-name",
           "meta.object-literal.key",
         ],
-        settings: { foreground: syntax("light").property },
+        settings: { foreground: syntax("light").property, fontStyle: "" },
       },
       {
         name: "Strings",

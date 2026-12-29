@@ -1,39 +1,33 @@
 import { syntax } from "../palette";
-import type { ThemeModeFragment } from "../types";
+import type { ThemeMode, ThemeModeFragment } from "../types";
+
+function semanticTokens(mode: ThemeMode) {
+  const palette = syntax(mode);
+  const callable = { foreground: palette.function, bold: true };
+  const type = { foreground: palette.type, italic: true, bold: false };
+
+  return {
+    variable: palette.variable,
+    parameter: palette.variable,
+    property: palette.property,
+    function: callable,
+    method: callable,
+    keyword: palette.keyword,
+    operator: palette.operator,
+    namespace: mode === "dark" ? palette.type : palette.keyword,
+    type,
+    class: type,
+    interface: type,
+    enum: type,
+    struct: type,
+    newOperator: palette.keyword,
+    stringLiteral: palette.string,
+    customLiteral: mode === "dark" ? palette.constant : palette.number,
+    numberLiteral: palette.number,
+  };
+}
 
 export const sharedSemanticTokens: ThemeModeFragment = {
-  dark: {
-    semanticTokenColors: {
-      variable: syntax("dark").variable,
-      parameter: syntax("dark").variable,
-      property: syntax("dark").property,
-      function: syntax("dark").function,
-      method: syntax("dark").function,
-      keyword: syntax("dark").keyword,
-      operator: syntax("dark").operator,
-      namespace: syntax("dark").type,
-      type: syntax("dark").type,
-      newOperator: syntax("dark").keyword,
-      stringLiteral: syntax("dark").string,
-      customLiteral: syntax("dark").constant,
-      numberLiteral: syntax("dark").number,
-    },
-  },
-  light: {
-    semanticTokenColors: {
-      variable: syntax("light").variable,
-      parameter: syntax("light").variable,
-      property: syntax("light").property,
-      function: syntax("light").function,
-      method: syntax("light").function,
-      keyword: syntax("light").keyword,
-      operator: syntax("light").operator,
-      namespace: syntax("light").keyword,
-      type: syntax("light").type,
-      newOperator: syntax("light").keyword,
-      stringLiteral: syntax("light").string,
-      customLiteral: syntax("light").number,
-      numberLiteral: syntax("light").number,
-    },
-  },
+  dark: { semanticTokenColors: semanticTokens("dark") },
+  light: { semanticTokenColors: semanticTokens("light") },
 };

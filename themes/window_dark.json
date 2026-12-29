@@ -12,10 +12,10 @@
     "editor.background": "#121212ff",
     "editor.foreground": "#a8aebbff",
     "editor.placeholder.foreground": "#898b99ff",
-    "editor.inactiveSelectionBackground": "#3fa38b3d",
+    "editor.inactiveSelectionBackground": "#a8aebb29",
     "editorIndentGuide.background1": "#a8aebb0d",
     "editorIndentGuide.activeBackground1": "#a8aebb1a",
-    "editor.selectionHighlightBackground": "#3fa38b3d",
+    "editor.selectionHighlightBackground": "#3fa38b1a",
     "list.dropBackground": "#83899680",
     "activityBarBadge.background": "#4d8b7bff",
     "sideBarTitle.foreground": "#dde2e8ff",
@@ -120,7 +120,7 @@
     "settings.modifiedItemIndicator": "#dfc07f66",
     "sideBar.background": "#0d0d0dff",
     "sideBar.border": "#161616ff",
-    "sideBar.foreground": "#dde2e8ff",
+    "sideBar.foreground": "#a8aebbff",
     "sideBarSectionHeader.foreground": "#dde2e8ff",
     "statusBar.background": "#0d0d0dff",
     "statusBar.inactiveBackground": "#0d0d0dff",
@@ -268,10 +268,10 @@
     "peekViewTitleDescription.foreground": "#a8aebbff",
     "peekViewTitleLabel.foreground": "#dde2e8ff",
     "editorGutter.background": "#121212ff",
-    "diffEditor.insertedLineBackground": "#dfc07f1a",
-    "diffEditor.insertedTextBackground": "#a1c08359",
-    "diffEditor.removedLineBackground": "#d172771a",
-    "diffEditor.removedTextBackground": "#d17277CC",
+    "diffEditor.insertedLineBackground": "#a1c0830f",
+    "diffEditor.insertedTextBackground": "#a1c08324",
+    "diffEditor.removedLineBackground": "#d1727714",
+    "diffEditor.removedTextBackground": "#d1727733",
     "diffEditor.unchangedRegionBackground": "#1b1b1bff",
     "editorOverviewRuler.findMatchForeground": "#76ace566",
     "editorOverviewRuler.modifiedForeground": "#dfc07fff",
@@ -1100,7 +1100,8 @@
       "name": "Functions / methods",
       "scope": [
         "entity.name.function",
-        "support.function"
+        "support.function",
+        "meta.function-call.generic.python"
       ],
       "settings": {
         "foreground": "#bbcfefff",
@@ -1124,10 +1125,12 @@
         "meta.property-name",
         "variable.other.property",
         "support.type.property-name",
+        "support.type.vendored.property-name",
         "meta.object-literal.key"
       ],
       "settings": {
-        "foreground": "#dededeff"
+        "foreground": "#dededeff",
+        "fontStyle": ""
       }
     },
     {
@@ -1442,12 +1445,42 @@
     "variable": "#cececeff",
     "parameter": "#cececeff",
     "property": "#dededeff",
-    "function": "#bbcfefff",
-    "method": "#bbcfefff",
+    "function": {
+      "foreground": "#bbcfefff",
+      "bold": true
+    },
+    "method": {
+      "foreground": "#bbcfefff",
+      "bold": true
+    },
     "keyword": "#9e9e9eff",
     "operator": "#aeaeaeff",
     "namespace": "#bebebeff",
-    "type": "#bebebeff",
+    "type": {
+      "foreground": "#bebebeff",
+      "italic": true,
+      "bold": false
+    },
+    "class": {
+      "foreground": "#bebebeff",
+      "italic": true,
+      "bold": false
+    },
+    "interface": {
+      "foreground": "#bebebeff",
+      "italic": true,
+      "bold": false
+    },
+    "enum": {
+      "foreground": "#bebebeff",
+      "italic": true,
+      "bold": false
+    },
+    "struct": {
+      "foreground": "#bebebeff",
+      "italic": true,
+      "bold": false
+    },
     "newOperator": "#9e9e9eff",
     "stringLiteral": "#adcdf8ff",
     "customLiteral": "#c8a095ff",
